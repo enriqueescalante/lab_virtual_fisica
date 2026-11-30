@@ -23,6 +23,7 @@ import 'simulaciones/interferencia.dart';
 import 'simulaciones/modo_normal.dart';
 import 'simulaciones/modo_normal_frontera.dart';
 import 'simulaciones/onda.dart';
+import 'simulaciones/poiseuille.dart';
 import 'simulaciones/reflexion.dart';
 import 'simulaciones/poiseuille.dart';
 import 'simulaciones/conservacion_energia.dart';
@@ -163,19 +164,19 @@ class MenuPrincipal extends StatelessWidget {
       // ModuloData(
       //   titulo: 'Conservación del Gasto',
       //   archivoTeoria: 'assets/teoria/gasto.txt',
-      //   construirSimulacion: (irATeoria, irACuestionario, onCapturar) => const Placeholder(),
+      //   construirSimulacion: (irATeoria, irACuestionario, onCapturar) => PoiseuilleSim(onIrATeoria: irATeoria, onIrACuestionario: irACuestionario, onCapturar: onCapturar),
       //   categoria: 'Fluidos',
       // ),
       // ModuloData(
       //   titulo: 'Conservación de la Energía',
       //   archivoTeoria: 'assets/teoria/energia.txt',
-      //   construirSimulacion: (irATeoria, irACuestionario, onCapturar) => const Placeholder(),
+      //   construirSimulacion: (irATeoria, irACuestionario, onCapturar) => PoiseuilleSim(onIrATeoria: irATeoria, onIrACuestionario: irACuestionario, onCapturar: onCapturar),
       //   categoria: 'Fluidos',
       // ),
       ModuloData(
         titulo: 'Ecuación de Poiseuille',
         archivoTeoria: 'assets/teoria/poiseuille.txt',
-        construirSimulacion: (irATeoria, irACuestionario, onCapturar) => const Placeholder(),
+        construirSimulacion: (irATeoria, irACuestionario, onCapturar) => PoiseuilleSim(onIrATeoria: irATeoria, onIrACuestionario: irACuestionario, onCapturar: onCapturar),
         categoria: 'Fluidos',
       ),
     ];

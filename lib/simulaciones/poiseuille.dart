@@ -148,35 +148,54 @@ class _PoiseuilleSimState extends State<PoiseuilleSim>
   @override
   Widget build(BuildContext context) {
     final formatoCaudal = caudal * 1000000;
-
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Ecuación de Poiseuille'),
-        backgroundColor: Colors.teal.shade800,
-        foregroundColor: Colors.white,
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Flujo laminar en un tubo',
-              style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              'Modifica las propiedades del fluido y las dimensiones '
-              'del tubo para observar cómo cambia el caudal.',
-            ),
-            const SizedBox(height: 16),
-
-            AnimatedBuilder(
-              animation: _animation,
-              builder: (context, child) {
-                return Container(
-                  height: 190,
+      body: LayoutBuilder(builder: (context, constraints) {
+        final compacto = constraints.maxWidth < 850;
+        final panel = Container(
+          width: compacto ? constraints.maxWidth : 300,
+          color: Colors.grey.shade100,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Text('Análisis de Poiseuille', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              const Divider(height: 22),
+              const Text('Propiedades del fluido', style: TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              DropdownButtonFormField<String>(
+                value: fluido,
+                decoration: const InputDecoration(labelText: 'Fluido', border: OutlineInputBorder(), isDense: true),
+                items: [...fluidos.keys, if (!fluidos.containsKey(fluido)) fluido].map((nombre) => DropdownMenuItem(value: nombre, child: Text(nombre))).toList(),
+                onChanged: seleccionarFluido,
+              ),
+              const SizedBox(height: 12),
+              control('Viscosidad dinámica', viscosidad, 0.001, 5.0, 999, 'Pa·s', (v) => setState(() { viscosidad = v; fluido = 'Personalizado'; })),
+              const Divider(height: 24),
+              const Text('Parámetros del tubo', style: TextStyle(fontWeight: FontWeight.bold)),
+              control('Radio', radio, 0.005, 0.03, 100, 'm', (v) => setState(() => radio = v)),
+              control('Longitud', longitud, 0.2, 5.0, 96, 'm', (v) => setState(() => longitud = v)),
+              control('Diferencia de presión', presion, 100, 10000, 99, 'Pa', (v) => setState(() => presion = v)),
+              const Divider(height: 24),
+              const Text('Resultados', style: TextStyle(fontWeight: FontWeight.bold)),
+              resultado('Caudal', '${formatoCaudal.toStringAsFixed(3)} mL/s', Icons.water_drop),
+              resultado('Velocidad media', '${velocidadMedia.toStringAsFixed(5)} m/s', Icons.speed),
+              resultado('Velocidad máxima', '${velocidadMaxima.toStringAsFixed(5)} m/s', Icons.bolt),
+              resultado('Resistencia hidráulica', '${resistencia.toStringAsFixed(2)} Pa·s/m³', Icons.compress),
+              resultado('Número de Reynolds', reynolds.toStringAsFixed(2), Icons.analytics),
+              Container(margin: const EdgeInsets.only(top: 8), padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: reynolds < 2300 ? Colors.green.shade50 : Colors.orange.shade50, borderRadius: BorderRadius.circular(10)), child: Text(reynolds < 2300 ? 'Régimen laminar: el modelo ideal de Poiseuille es aplicable bajo sus condiciones.' : 'Re supera 2300: el flujo podría no ser laminar y el modelo ideal puede dejar de ser válido.')),
+            ]),
+          ),
+        );
+        final area = Expanded(child: Container(color: Colors.white, padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          const Text('Flujo laminar en un tubo', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 6), const Text('Modifica los parámetros y observa cómo cambia el perfil de flujo.'),
+          const SizedBox(height: 16),
+          Expanded(
+            child: Center(
+              child: AnimatedBuilder(
+                animation: _animation,
+                builder: (context, child) => Container(
                   width: double.infinity,
+                  constraints: const BoxConstraints(maxHeight: 240),
                   decoration: BoxDecoration(
                     color: Colors.blue.shade50,
                     borderRadius: BorderRadius.circular(16),
@@ -187,159 +206,20 @@ class _PoiseuilleSimState extends State<PoiseuilleSim>
                       viscosidad: viscosidad,
                     ),
                   ),
-                );
-              },
-            ),
-
-            const SizedBox(height: 20),
-            const Text(
-              'Propiedades del fluido',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 8),
-
-            DropdownButtonFormField<String>(
-              value: fluido,
-              decoration: const InputDecoration(
-                labelText: 'Seleccionar fluido',
-                border: OutlineInputBorder(),
-              ),
-              items: fluidos.keys.map((nombre) {
-                return DropdownMenuItem(
-                  value: nombre,
-                  child: Text(nombre),
-                );
-              }).toList(),
-              onChanged: seleccionarFluido,
-            ),
-
-            const SizedBox(height: 12),
-            control(
-              'Viscosidad dinámica',
-              viscosidad,
-              0.001,
-              5.0,
-              999,
-              'Pa·s',
-              (v) => setState(() {
-                viscosidad = v;
-                fluido = 'Personalizado';
-              }),
-            ),
-
-            const Divider(height: 28),
-            const Text(
-              'Parámetros del tubo',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-
-            control(
-              'Radio',
-              radio,
-              0.005,
-              0.03,
-              100,
-              'm',
-              (v) => setState(() => radio = v),
-            ),
-            control(
-              'Longitud',
-              longitud,
-              0.2,
-              5.0,
-              96,
-              'm',
-              (v) => setState(() => longitud = v),
-            ),
-            control(
-              'Diferencia de presión',
-              presion,
-              100,
-              10000,
-              99,
-              'Pa',
-              (v) => setState(() => presion = v),
-            ),
-
-            const Divider(height: 28),
-            const Text(
-              'Resultados',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-
-            resultado(
-              'Caudal',
-              '${formatoCaudal.toStringAsFixed(3)} mL/s',
-              Icons.water_drop,
-            ),
-            resultado(
-              'Velocidad media',
-              '${velocidadMedia.toStringAsFixed(5)} m/s',
-              Icons.speed,
-            ),
-            resultado(
-              'Velocidad máxima',
-              '${velocidadMaxima.toStringAsFixed(5)} m/s',
-              Icons.bolt,
-            ),
-            resultado(
-              'Resistencia hidráulica',
-              '${resistencia.toStringAsFixed(2)} Pa·s/m³',
-              Icons.compress,
-            ),
-            resultado(
-              'Número de Reynolds',
-              reynolds.toStringAsFixed(2),
-              Icons.analytics,
-            ),
-
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: reynolds < 2300
-                    ? Colors.green.shade50
-                    : Colors.orange.shade50,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                reynolds < 2300
-                    ? 'Régimen laminar: el modelo de Poiseuille es aplicable '
-                        'bajo las condiciones ideales del modelo.'
-                    : 'Advertencia: el número de Reynolds supera 2300. '
-                        'El flujo podría dejar de ser laminar y la ecuación '
-                        'ideal de Poiseuille puede no representar el flujo real.',
-              ),
-            ),
-
-            const SizedBox(height: 20),
-            const Text(
-              'Ecuación utilizada',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 8),
-            const Center(
-              child: Text(
-                'Q = π r⁴ ΔP / 8 μ L',
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.blue,
                 ),
               ),
             ),
-
-            const SizedBox(height: 20),
-            BotonesNavegacionTabs(
-              onIrATeoria: widget.onIrATeoria,
-              onIrACuestionario: widget.onIrACuestionario,
-              // onCapturar: widget.onCapturar,
-            ),
-          ],
-        ),
-      ),
+          ),
+          const SizedBox(height: 14),
+          const Center(child: Text('Q = π r⁴ ΔP / 8 μ L', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.blue))),
+          const SizedBox(height: 14),
+          BotonesNavegacionTabs(onIrATeoria: widget.onIrATeoria, onIrACuestionario: widget.onIrACuestionario),
+        ])));
+        return compacto ? Column(children: [panel, area]) : Row(children: [panel, area]);
+      }),
     );
   }
+
 }
 
 class _TuboPainter extends CustomPainter {

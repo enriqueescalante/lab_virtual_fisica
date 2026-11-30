@@ -254,7 +254,7 @@ class _ModosNormalesSimState extends State<ModosNormalesSim> {
                                     return ChoiceChip(
                                       label: Text("n=$n", style: GoogleFonts.spaceGrotesk(fontSize: 11, fontWeight: FontWeight.bold)),
                                       selected: modo == n,
-                                      selectedColor: Colors.purple[100],
+                                      selectedColor: Colors.teal[100],
                                       onSelected: (val) { if (val) setState(() => modo = n); },
                                     );
                                   }),
@@ -278,7 +278,7 @@ class _ModosNormalesSimState extends State<ModosNormalesSim> {
                                   contentPadding: EdgeInsets.zero,
                                   dense: true,
                                   value: mostrarEnvolvente,
-                                  activeColor: Colors.purple,
+                                  activeColor: Colors.teal,
                                   onChanged: (v) => setState(() => mostrarEnvolvente = v!),
                                 ),
                                 CheckboxListTile(
@@ -286,7 +286,7 @@ class _ModosNormalesSimState extends State<ModosNormalesSim> {
                                   contentPadding: EdgeInsets.zero,
                                   dense: true,
                                   value: mostrarNodos,
-                                  activeColor: Colors.purple,
+                                  activeColor: Colors.teal,
                                   onChanged: (v) => setState(() => mostrarNodos = v!),
                                 ),
 
@@ -345,7 +345,7 @@ class _ModosNormalesSimState extends State<ModosNormalesSim> {
                           children: [
                             FloatingActionButton.small(
                               heroTag: "btnMenuModoNormal",
-                              backgroundColor: Colors.indigo[900],
+                              backgroundColor: Colors.teal[800],
                               foregroundColor: Colors.white,
                               onPressed: () => setState(() => _mostrarControles = !_mostrarControles),
                               child: Icon(_mostrarControles ? Icons.fullscreen : Icons.fullscreen_exit),
@@ -393,14 +393,14 @@ class _ModosNormalesSimState extends State<ModosNormalesSim> {
         children: [
           SizedBox(
             width: 20,
-            child: Text(txt, style: GoogleFonts.spaceGrotesk(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.purple)),
+            child: Text(txt, style: GoogleFonts.spaceGrotesk(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.teal)),
           ),
           Expanded(
             child: SliderTheme(
               data: SliderTheme.of(context).copyWith(
                 trackHeight: 2,
-                activeTrackColor: Colors.purple,
-                thumbColor: Colors.purple,
+                activeTrackColor: Colors.teal,
+                thumbColor: Colors.teal,
                 thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
                 overlayShape: const RoundSliderOverlayShape(overlayRadius: 12),
               ),
@@ -427,7 +427,7 @@ class _ModosNormalesSimState extends State<ModosNormalesSim> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Expanded(child: Text(etiqueta, style: GoogleFonts.lato(fontSize: 11, color: Colors.grey[600]))),
-          Text(valor, style: GoogleFonts.sourceCodePro(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.purple[700])),
+          Text(valor, style: GoogleFonts.sourceCodePro(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.teal[700])),
         ],
       ),
     );

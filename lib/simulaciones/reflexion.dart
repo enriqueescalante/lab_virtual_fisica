@@ -215,7 +215,7 @@ class _ReflexionLuzSimState extends State<ReflexionLuzSim> {
                                   contentPadding: EdgeInsets.zero,
                                   dense: true,
                                   value: mostrarAngulos,
-                                  activeColor: Colors.indigo,
+                                  activeColor: Colors.teal,
                                   onChanged: (v) => setState(() => mostrarAngulos = v!),
                                 ),
 
@@ -225,7 +225,7 @@ class _ReflexionLuzSimState extends State<ReflexionLuzSim> {
                                 _buildDatoCalculado("Ángulo de incidencia (θᵢ):", "${anguloIncidencia.toStringAsFixed(0)}°"),
                                 _buildDatoCalculado("Ángulo de reflexión (θᵣ):", "${anguloIncidencia.toStringAsFixed(0)}°"),
                                 const SizedBox(height: 4),
-                                Text("θᵢ = θᵣ  (medidos desde la normal)", style: GoogleFonts.sourceCodePro(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.indigo[700])),
+                                Text("θᵢ = θᵣ  (medidos desde la normal)", style: GoogleFonts.sourceCodePro(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.teal[700])),
                               ],
                             ),
                           ),
@@ -262,7 +262,7 @@ class _ReflexionLuzSimState extends State<ReflexionLuzSim> {
                           children: [
                             FloatingActionButton.small(
                               heroTag: "btnMenuReflexion",
-                              backgroundColor: Colors.indigo[900],
+                              backgroundColor: Colors.teal[800],
                               foregroundColor: Colors.white,
                               onPressed: () => setState(() => _mostrarControles = !_mostrarControles),
                               child: Icon(_mostrarControles ? Icons.fullscreen : Icons.fullscreen_exit),
@@ -305,14 +305,14 @@ class _ReflexionLuzSimState extends State<ReflexionLuzSim> {
         children: [
           SizedBox(
             width: 24,
-            child: Text(txt, style: GoogleFonts.spaceGrotesk(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.indigo)),
+            child: Text(txt, style: GoogleFonts.spaceGrotesk(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.teal)),
           ),
           Expanded(
             child: SliderTheme(
               data: SliderTheme.of(context).copyWith(
                 trackHeight: 2,
-                activeTrackColor: Colors.indigo,
-                thumbColor: Colors.indigo,
+                activeTrackColor: Colors.teal,
+                thumbColor: Colors.teal,
                 thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
                 overlayShape: const RoundSliderOverlayShape(overlayRadius: 12),
               ),
@@ -339,7 +339,7 @@ class _ReflexionLuzSimState extends State<ReflexionLuzSim> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Expanded(child: Text(etiqueta, style: GoogleFonts.lato(fontSize: 11, color: Colors.grey[600]))),
-          Text(valor, style: GoogleFonts.sourceCodePro(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.indigo[700])),
+          Text(valor, style: GoogleFonts.sourceCodePro(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.teal[700])),
         ],
       ),
     );

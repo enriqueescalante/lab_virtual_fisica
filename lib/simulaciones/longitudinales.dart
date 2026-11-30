@@ -263,7 +263,7 @@ class _OndasLongitudinalesSimState extends State<OndasLongitudinalesSim> {
                                   contentPadding: EdgeInsets.zero,
                                   dense: true,
                                   value: mostrarGrafica,
-                                  activeColor: Colors.deepOrange,
+                                  activeColor: Colors.teal,
                                   onChanged: (v) => setState(() => mostrarGrafica = v!),
                                 ),
 
@@ -319,7 +319,7 @@ class _OndasLongitudinalesSimState extends State<OndasLongitudinalesSim> {
                           children: [
                             FloatingActionButton.small(
                               heroTag: "btnMenuLongitudinal",
-                              backgroundColor: Colors.indigo[900],
+                              backgroundColor: Colors.teal[800],
                               foregroundColor: Colors.white,
                               onPressed: () => setState(() => _mostrarControles = !_mostrarControles),
                               child: Icon(_mostrarControles ? Icons.fullscreen : Icons.fullscreen_exit),
@@ -367,14 +367,14 @@ class _OndasLongitudinalesSimState extends State<OndasLongitudinalesSim> {
         children: [
           SizedBox(
             width: 14,
-            child: Text(txt, style: GoogleFonts.spaceGrotesk(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.deepOrange)),
+            child: Text(txt, style: GoogleFonts.spaceGrotesk(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.teal)),
           ),
           Expanded(
             child: SliderTheme(
               data: SliderTheme.of(context).copyWith(
                 trackHeight: 2,
-                activeTrackColor: Colors.deepOrange,
-                thumbColor: Colors.deepOrange,
+                activeTrackColor: Colors.teal,
+                thumbColor: Colors.teal,
                 thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
                 overlayShape: const RoundSliderOverlayShape(overlayRadius: 12),
               ),
@@ -401,7 +401,7 @@ class _OndasLongitudinalesSimState extends State<OndasLongitudinalesSim> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(etiqueta, style: GoogleFonts.lato(fontSize: 11, color: Colors.grey[600])),
-          Text(valor, style: GoogleFonts.sourceCodePro(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.deepOrange[700])),
+          Text(valor, style: GoogleFonts.sourceCodePro(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.teal[700])),
         ],
       ),
     );

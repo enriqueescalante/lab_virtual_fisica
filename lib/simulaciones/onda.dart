@@ -298,7 +298,7 @@ class _OndaViajeraSimState extends State<OndaViajeraSim> {
                           children: [
                             FloatingActionButton.small(
                               heroTag: "btnMenuOnda",
-                              backgroundColor: Colors.indigo[900],
+                              backgroundColor: Colors.teal[800],
                               foregroundColor: Colors.white,
                               onPressed: () => setState(() => _mostrarControles = !_mostrarControles),
                               child: Icon(_mostrarControles ? Icons.fullscreen : Icons.fullscreen_exit),
@@ -344,7 +344,7 @@ class _OndaViajeraSimState extends State<OndaViajeraSim> {
         children: [
           SizedBox(
             width: 14,
-            child: Text(txt, style: GoogleFonts.spaceGrotesk(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.indigo)),
+            child: Text(txt, style: GoogleFonts.spaceGrotesk(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.teal)),
           ),
           Expanded(
             child: SliderTheme(

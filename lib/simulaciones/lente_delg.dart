@@ -82,7 +82,7 @@ class _LenteDelgadaSimState extends State<LenteDelgadaSim> {
               SizedBox(
                 width: anchoPanel,
                 child: Container(
-                  color: const Color(0xFFF4F5F7),
+                  color: const Color(0xFFF3F5F6),
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.fromLTRB(14, 16, 14, 20),
                     child: Column(
@@ -98,11 +98,13 @@ class _LenteDelgadaSimState extends State<LenteDelgadaSim> {
                             ChoiceChip(
                               label: const Text('Convergente'),
                               selected: tipo == TipoLente.convergente,
+                              selectedColor: Colors.teal.shade100,
                               onSelected: (_) => _seleccionarTipo(TipoLente.convergente),
                             ),
                             ChoiceChip(
                               label: const Text('Divergente'),
                               selected: tipo == TipoLente.divergente,
+                              selectedColor: Colors.teal.shade100,
                               onSelected: (_) => _seleccionarTipo(TipoLente.divergente),
                             ),
                           ],
@@ -195,6 +197,7 @@ class _LenteDelgadaSimState extends State<LenteDelgadaSim> {
           Expanded(
             child: Slider(
               value: valor.clamp(min, max),
+              activeColor: Colors.teal,
               min: min,
               max: max,
               onChanged: onChanged,
@@ -211,7 +214,7 @@ class _LenteDelgadaSimState extends State<LenteDelgadaSim> {
     child: Row(
       children: [
         Expanded(child: Text(etiqueta, style: GoogleFonts.lato(fontSize: 10, color: Colors.grey[600]))),
-        Text(valor, style: GoogleFonts.sourceCodePro(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.indigo[700])),
+        Text(valor, style: GoogleFonts.sourceCodePro(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.teal[700])),
       ],
     ),
   );

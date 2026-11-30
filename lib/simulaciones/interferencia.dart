@@ -253,7 +253,7 @@ class _InterferenciaSimState extends State<InterferenciaSim> {
                                 CheckboxListTile(
                                   title: Text("Mostrar Resultante", style: GoogleFonts.lato(fontSize: 11, fontWeight: FontWeight.bold)),
                                   dense: true,
-                                  activeColor: Colors.indigo[900],
+                                  activeColor: Colors.teal[800],
                                   value: visSuma, 
                                   onChanged: (v) => setState(() => visSuma = v!)
                                 ),
@@ -303,7 +303,7 @@ class _InterferenciaSimState extends State<InterferenciaSim> {
                             // Botón para colapsar/desplegar el menú lateral
                             FloatingActionButton.small(
                               heroTag: "btnMenu",
-                              backgroundColor: Colors.indigo[900],
+                              backgroundColor: Colors.teal[800],
                               foregroundColor: Colors.white,
                               onPressed: () => setState(() => _mostrarControles = !_mostrarControles),
                               child: Icon(_mostrarControles ? Icons.fullscreen : Icons.fullscreen_exit),
@@ -424,11 +424,11 @@ class _FondoReglaInterferencia extends CustomPainter {
     const double pasoMalla = 10.0;
 
     final pinturaMallaFina = Paint()
-      ..color = Colors.indigo.withOpacity(0.03)
+      ..color = Colors.teal.withOpacity(0.03)
       ..strokeWidth = 0.5;
 
     final pinturaMallaPrincipal = Paint()
-      ..color = Colors.indigo.withOpacity(0.10)
+      ..color = Colors.teal.withOpacity(0.10)
       ..strokeWidth = 1.0;
 
     // 1. Líneas horizontales + Unidades en Eje Y (Amplitud en cm)
@@ -444,7 +444,7 @@ class _FondoReglaInterferencia extends CustomPainter {
           final textPainter = TextPainter(
             text: TextSpan(
               text: "${valorEnCentimetros.toStringAsFixed(1)} cm",
-              style: GoogleFonts.sourceCodePro(fontSize: 8, color: Colors.indigo[300], fontWeight: FontWeight.bold),
+              style: GoogleFonts.sourceCodePro(fontSize: 8, color: Colors.teal[300], fontWeight: FontWeight.bold),
             ),
             textDirection: TextDirection.ltr,
           );
@@ -465,7 +465,7 @@ class _FondoReglaInterferencia extends CustomPainter {
         final textPainter = TextPainter(
           text: TextSpan(
             text: "${valorEnMetros.toStringAsFixed(2)} m",
-            style: GoogleFonts.sourceCodePro(fontSize: 8, color: Colors.indigo[300], fontWeight: FontWeight.bold),
+            style: GoogleFonts.sourceCodePro(fontSize: 8, color: Colors.teal[300], fontWeight: FontWeight.bold),
           ),
           textDirection: TextDirection.ltr,
         );
@@ -476,14 +476,14 @@ class _FondoReglaInterferencia extends CustomPainter {
 
     // Línea de referencia del centro neutro (Y = 0 cm)
     final pinturaEjeCentral = Paint()
-      ..color = Colors.indigo.withOpacity(0.35)
+      ..color = Colors.teal.withOpacity(0.35)
       ..strokeWidth = 1.5;
     canvas.drawLine(Offset(0, centroY), Offset(size.width, centroY), pinturaEjeCentral);
 
     final origenPainter = TextPainter(
       text: TextSpan(
         text: "0.0 cm/m",
-        style: GoogleFonts.sourceCodePro(fontSize: 8, color: Colors.indigo[400], fontWeight: FontWeight.bold),
+        style: GoogleFonts.sourceCodePro(fontSize: 8, color: Colors.teal[400], fontWeight: FontWeight.bold),
       ),
       textDirection: TextDirection.ltr,
     );
@@ -545,7 +545,7 @@ class WavePainter extends CustomPainter {
       canvas.drawPath(path2, Paint()..color = Colors.red[600]!.withOpacity(0.5)..style = PaintingStyle.stroke..strokeWidth = 2.0);
     }
     if (vSuma) {
-      canvas.drawPath(pathSuma, Paint()..color = Colors.indigo[900]!..style = PaintingStyle.stroke..strokeWidth = 4.0);
+      canvas.drawPath(pathSuma, Paint()..color = Colors.teal[800]!..style = PaintingStyle.stroke..strokeWidth = 4.0);
     }
   }
 

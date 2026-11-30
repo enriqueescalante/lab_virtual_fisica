@@ -111,6 +111,7 @@ class _PoiseuilleSimState extends State<PoiseuilleSim>
         ),
         Slider(
           value: valor.clamp(minimo, maximo),
+          activeColor: Colors.teal,
           min: minimo,
           max: maximo,
           divisions: divisiones,
@@ -126,7 +127,7 @@ class _PoiseuilleSimState extends State<PoiseuilleSim>
         padding: const EdgeInsets.all(12),
         child: Row(
           children: [
-            Icon(icono, color: Colors.blue),
+            Icon(icono, color: Colors.teal.shade700),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -151,7 +152,7 @@ class _PoiseuilleSimState extends State<PoiseuilleSim>
     return Scaffold(
       appBar: AppBar(
         title: const Text('Ecuación de Poiseuille'),
-        backgroundColor: Colors.blue.shade800,
+        backgroundColor: Colors.teal.shade800,
         foregroundColor: Colors.white,
       ),
       body: SingleChildScrollView(

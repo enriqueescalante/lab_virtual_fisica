@@ -279,7 +279,7 @@ class _RefraccionLuzSimState extends State<RefraccionLuzSim> {
                                   contentPadding: EdgeInsets.zero,
                                   dense: true,
                                   value: mostrarReflexionParcial,
-                                  activeColor: Colors.indigo,
+                                  activeColor: Colors.teal,
                                   onChanged: (v) => setState(() => mostrarReflexionParcial = v!),
                                 ),
                                 CheckboxListTile(
@@ -287,7 +287,7 @@ class _RefraccionLuzSimState extends State<RefraccionLuzSim> {
                                   contentPadding: EdgeInsets.zero,
                                   dense: true,
                                   value: mostrarAngulos,
-                                  activeColor: Colors.indigo,
+                                  activeColor: Colors.teal,
                                   onChanged: (v) => setState(() => mostrarAngulos = v!),
                                 ),
 
@@ -360,7 +360,7 @@ class _RefraccionLuzSimState extends State<RefraccionLuzSim> {
                           children: [
                             FloatingActionButton.small(
                               heroTag: "btnMenuRefraccion",
-                              backgroundColor: Colors.indigo[900],
+                              backgroundColor: Colors.teal[800],
                               foregroundColor: Colors.white,
                               onPressed: () => setState(() => _mostrarControles = !_mostrarControles),
                               child: Icon(_mostrarControles ? Icons.fullscreen : Icons.fullscreen_exit),
@@ -411,7 +411,7 @@ class _RefraccionLuzSimState extends State<RefraccionLuzSim> {
             style: GoogleFonts.spaceGrotesk(fontSize: 10, fontWeight: FontWeight.bold, color: prohibido ? Colors.grey[400] : null),
           ),
           selected: i == indiceActual,
-          selectedColor: Colors.indigo[100],
+          selectedColor: Colors.teal[50],
           onSelected: prohibido ? null : (v) { if (v) onElegir(i); },
         );
       }),
@@ -426,14 +426,14 @@ class _RefraccionLuzSimState extends State<RefraccionLuzSim> {
         children: [
           SizedBox(
             width: 24,
-            child: Text(txt, style: GoogleFonts.spaceGrotesk(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.indigo)),
+            child: Text(txt, style: GoogleFonts.spaceGrotesk(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.teal)),
           ),
           Expanded(
             child: SliderTheme(
               data: SliderTheme.of(context).copyWith(
                 trackHeight: 2,
-                activeTrackColor: Colors.indigo,
-                thumbColor: Colors.indigo,
+                activeTrackColor: Colors.teal,
+                thumbColor: Colors.teal,
                 thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
                 overlayShape: const RoundSliderOverlayShape(overlayRadius: 12),
               ),
@@ -460,7 +460,7 @@ class _RefraccionLuzSimState extends State<RefraccionLuzSim> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Expanded(child: Text(etiqueta, style: GoogleFonts.lato(fontSize: 11, color: Colors.grey[600]))),
-          Text(valor, style: GoogleFonts.sourceCodePro(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.indigo[700])),
+          Text(valor, style: GoogleFonts.sourceCodePro(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.teal[700])),
         ],
       ),
     );

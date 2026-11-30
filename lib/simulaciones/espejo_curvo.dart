@@ -245,13 +245,13 @@ class _EspejoCurvoSimState extends State<EspejoCurvoSim> {
                                     ChoiceChip(
                                       label: Text("Cóncavo", style: GoogleFonts.spaceGrotesk(fontSize: 11, fontWeight: FontWeight.bold)),
                                       selected: tipoEspejo == TipoEspejo.concavo,
-                                      selectedColor: Colors.indigo[100],
+                                      selectedColor: Colors.teal[50],
                                       onSelected: (v) { if (v) setState(() => tipoEspejo = TipoEspejo.concavo); },
                                     ),
                                     ChoiceChip(
                                       label: Text("Convexo", style: GoogleFonts.spaceGrotesk(fontSize: 11, fontWeight: FontWeight.bold)),
                                       selected: tipoEspejo == TipoEspejo.convexo,
-                                      selectedColor: Colors.indigo[100],
+                                      selectedColor: Colors.teal[50],
                                       onSelected: (v) { if (v) setState(() => tipoEspejo = TipoEspejo.convexo); },
                                     ),
                                   ],
@@ -268,7 +268,7 @@ class _EspejoCurvoSimState extends State<EspejoCurvoSim> {
                                   contentPadding: EdgeInsets.zero,
                                   dense: true,
                                   value: mostrarRayos,
-                                  activeColor: Colors.indigo,
+                                  activeColor: Colors.teal,
                                   onChanged: (v) => setState(() => mostrarRayos = v!),
                                 ),
                                 CheckboxListTile(
@@ -276,7 +276,7 @@ class _EspejoCurvoSimState extends State<EspejoCurvoSim> {
                                   contentPadding: EdgeInsets.zero,
                                   dense: true,
                                   value: mostrarEtiquetas,
-                                  activeColor: Colors.indigo,
+                                  activeColor: Colors.teal,
                                   onChanged: (v) => setState(() => mostrarEtiquetas = v!),
                                 ),
 
@@ -298,7 +298,7 @@ class _EspejoCurvoSimState extends State<EspejoCurvoSim> {
                                     m!.abs() > 1.02
                                         ? "AUMENTADA"
                                         : (m.abs() < 0.98 ? "REDUCIDA" : "MISMO TAMAÑO"),
-                                    Colors.purple,
+                                    Colors.teal,
                                   ),
                                 ] else
                                   Text(
@@ -345,7 +345,7 @@ class _EspejoCurvoSimState extends State<EspejoCurvoSim> {
                           children: [
                             FloatingActionButton.small(
                               heroTag: "btnMenuEspejo",
-                              backgroundColor: Colors.indigo[900],
+                              backgroundColor: Colors.teal[800],
                               foregroundColor: Colors.white,
                               onPressed: () => setState(() => _mostrarControles = !_mostrarControles),
                               child: Icon(_mostrarControles ? Icons.fullscreen : Icons.fullscreen_exit),
@@ -396,14 +396,14 @@ class _EspejoCurvoSimState extends State<EspejoCurvoSim> {
         children: [
           SizedBox(
             width: 24,
-            child: Text(txt, style: GoogleFonts.spaceGrotesk(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.indigo)),
+            child: Text(txt, style: GoogleFonts.spaceGrotesk(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.teal)),
           ),
           Expanded(
             child: SliderTheme(
               data: SliderTheme.of(context).copyWith(
                 trackHeight: 2,
-                activeTrackColor: Colors.indigo,
-                thumbColor: Colors.indigo,
+                activeTrackColor: Colors.teal,
+                thumbColor: Colors.teal,
                 thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
                 overlayShape: const RoundSliderOverlayShape(overlayRadius: 12),
               ),
@@ -430,7 +430,7 @@ class _EspejoCurvoSimState extends State<EspejoCurvoSim> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Expanded(child: Text(etiqueta, style: GoogleFonts.lato(fontSize: 11, color: Colors.grey[600]))),
-          Text(valor, style: GoogleFonts.sourceCodePro(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.indigo[700])),
+          Text(valor, style: GoogleFonts.sourceCodePro(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.teal[700])),
         ],
       ),
     );

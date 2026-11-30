@@ -288,7 +288,7 @@ class _OndasEstacionariasSimState extends State<OndasEstacionariasSim> {
                           children: [
                             FloatingActionButton.small(
                               heroTag: "btnMenuEstacionaria",
-                              backgroundColor: Colors.indigo[900],
+                              backgroundColor: Colors.teal[800],
                               foregroundColor: Colors.white,
                               onPressed: () => setState(() => _mostrarControles = !_mostrarControles),
                               child: Icon(_mostrarControles ? Icons.fullscreen : Icons.fullscreen_exit),
@@ -370,7 +370,7 @@ class _OndasEstacionariasSimState extends State<OndasEstacionariasSim> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(etiqueta, style: GoogleFonts.lato(fontSize: 11, color: Colors.grey[600])),
-          Text(valor, style: GoogleFonts.sourceCodePro(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.indigo[700])),
+          Text(valor, style: GoogleFonts.sourceCodePro(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.teal[700])),
         ],
       ),
     );

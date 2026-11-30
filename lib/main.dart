@@ -43,9 +43,17 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF1A237E), // Indigo profundo académico
+          seedColor: const Color(0xFF0F766E), // Verde azulado del laboratorio
           brightness: Brightness.light,
+          primary: const Color(0xFF0F766E),
+          secondary: const Color(0xFF14B8A6),
           background: const Color(0xFFF8F9FA),
+        ),
+        sliderTheme: const SliderThemeData(
+          activeTrackColor: Color(0xFF0F766E),
+          thumbColor: Color(0xFF0F766E),
+          inactiveTrackColor: Color(0xFFD7E5E3),
+          overlayColor: Color(0x1A0F766E),
         ),
       ),
       home: const MenuPrincipal(),
